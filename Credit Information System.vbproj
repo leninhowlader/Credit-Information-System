@@ -1,0 +1,927 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BE5E6D51-0B1C-445B-A19C-815F5098D257}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>IntegratedSystem.My.MyApplication</StartupObject>
+    <RootNamespace>IntegratedSystem</RootNamespace>
+    <AssemblyName>Credit Information System</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <ApplicationIcon>Icon\Loan.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Credit Information System.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Credit Information System.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.Framework, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="Microsoft.SqlServer.ConnectionInfo, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SqlServer.Management.Sdk.Sfc, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SqlServer.Smo, Version=10.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class\Followup.vb" />
+    <Compile Include="Class\MyThread.vb" />
+    <Compile Include="Class\Name.vb" />
+    <Compile Include="Class\ScheduleAdjustment.vb" />
+    <Compile Include="Class\Version.vb" />
+    <Compile Include="Dummy Table for Report\ContactList.vb" />
+    <Compile Include="Dummy Table for Report\NoChequeList.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Dummy Table for Report\OutstandingReconciliation.vb" />
+    <Compile Include="Dummy Table for Report\OverdueDetails.vb" />
+    <Compile Include="Dummy Table for Report\OverdueSummary.vb" />
+    <Compile Include="Dummy Table for Report\PrepaymentChargeList.vb" />
+    <Compile Include="Form\frmCheque.Designer.vb">
+      <DependentUpon>frmCheque.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmCheque.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmChequeAssignment.Designer.vb">
+      <DependentUpon>frmChequeAssignment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChequeAssignment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmChequeSend.Designer.vb">
+      <DependentUpon>frmChequeSend.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChequeSend.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmDateRange.Designer.vb">
+      <DependentUpon>frmDateRange.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmDateRange.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmDisburseNote.Designer.vb">
+      <DependentUpon>frmDisburseNote.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmDisburseNote.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmEndSchedule.Designer.vb">
+      <DependentUpon>frmEndSchedule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmEndSchedule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmLoanCalculator.Designer.vb">
+      <DependentUpon>frmLoanCalculator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmLoanCalculator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmOverdueManipulation.Designer.vb">
+      <DependentUpon>frmOverdueManipulation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmOverdueManipulation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmAdditionalInterest.Designer.vb">
+      <DependentUpon>frmAdditionalInterest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmAdditionalInterest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmInterestSuspense.Designer.vb">
+      <DependentUpon>frmInterestSuspense.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmInterestSuspense.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmLoanSummary.Designer.vb">
+      <DependentUpon>frmLoanSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmLoanSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmPaymentAdjustment.Designer.vb">
+      <DependentUpon>frmPaymentAdjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmPaymentAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmPemiSchedule.Designer.vb">
+      <DependentUpon>frmPemiSchedule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmPemiSchedule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReverseSuspense.Designer.vb">
+      <DependentUpon>frmReverseSuspense.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReverseSuspense.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmSchedule.Designer.vb">
+      <DependentUpon>frmSchedule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmSchedule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Class\GlobalVariables.vb" />
+    <Compile Include="Class\Task.vb" />
+    <Compile Include="Class\Address.vb" />
+    <Compile Include="Class\ClientAlly.vb" />
+    <Compile Include="Class\Client.vb" />
+    <Compile Include="Class\Company.vb" />
+    <Compile Include="Class\CustomFunction.vb" />
+    <Compile Include="Class\DataReadWrite.vb" />
+    <Compile Include="Class\DataValidation.vb" />
+    <Compile Include="Class\Document.vb" />
+    <Compile Include="Class\UserLog.vb" />
+    <Compile Include="Class\UserTask.vb" />
+    <Compile Include="Form\frmCashPayment.Designer.vb">
+      <DependentUpon>frmCashPayment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmCashPayment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmChequeCancel.Designer.vb">
+      <DependentUpon>frmChequeCancel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChequeCancel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Class\User.vb" />
+    <Compile Include="Form\frmAutoVoucher.Designer.vb">
+      <DependentUpon>frmAutoVoucher.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmAutoVoucher.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Class\Loan.vb" />
+    <Compile Include="Class\Cheque.vb" />
+    <Compile Include="Class\Miscellaneous.vb" />
+    <Compile Include="Class\Person.vb" />
+    <Compile Include="Class\Domain.vb" />
+    <Compile Include="Class\Product.vb" />
+    <Compile Include="Class\Project.vb" />
+    <Compile Include="Class\Schedule.vb" />
+    <Compile Include="Class\LoanSecurity.vb" />
+    <Compile Include="Class\Shareholder.vb" />
+    <Compile Include="Form\frmChangePassword.Designer.vb">
+      <DependentUpon>frmChangePassword.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChangePassword.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmChequeDishonor.Designer.vb">
+      <DependentUpon>frmChequeDishonor.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChequeDishonor.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmChequeResendReq.Designer.vb">
+      <DependentUpon>frmChequeResendReq.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmChequeResendReq.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmNoCheque.Designer.vb">
+      <DependentUpon>frmNoCheque.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmNoCheque.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmDisbursement.Designer.vb">
+      <DependentUpon>frmDisbursement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmDisbursement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmEnhancement.Designer.vb">
+      <DependentUpon>frmEnhancement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmEnhancement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmOverdueClear.Designer.vb">
+      <DependentUpon>frmOverdueClear.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmOverdueClear.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmDishonorListFollowup.Designer.vb">
+      <DependentUpon>frmDishonorListFollowup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmDishonorListFollowup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmPaymentReceipt.Designer.vb">
+      <DependentUpon>frmPaymentReceipt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmPaymentReceipt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmPrepayment.Designer.vb">
+      <DependentUpon>frmPrepayment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmPrepayment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReportInstallmentSheet.Designer.vb">
+      <DependentUpon>frmReportInstallmentSheet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReportInstallmentSheet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReport.Designer.vb">
+      <DependentUpon>frmReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReportChequeSend.Designer.vb">
+      <DependentUpon>frmReportChequeSend.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReportChequeSend.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReschedule.Designer.vb">
+      <DependentUpon>frmReschedule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReschedule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmRptOverdue.Designer.vb">
+      <DependentUpon>frmRptOverdue.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmRptOverdue.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmScheduleLease.Designer.vb">
+      <DependentUpon>frmScheduleLease.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmScheduleLease.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmStateChange.Designer.vb">
+      <DependentUpon>frmStateChange.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmStateChange.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmUser.Designer.vb">
+      <DependentUpon>frmUser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmUser.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmUserPermission.Designer.vb">
+      <DependentUpon>frmUserPermission.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmUserPermission.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\reportCashReceipt.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportCashReceipt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportChequeDishonorLetter.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportChequeDishonorLetter.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\ReportChequePrint1.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ReportChequePrint.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportChequeRequireLetter.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportChequeRequireLetter.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportCloseList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportCloseList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportDishonorChequeList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportDishonorChequeList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportEndSchedue.vb">
+      <DependentUpon>reportEndSchedue.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Report\reportInterestReceivableSummary.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportInterestReceivableSummary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLegalAction.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLegalAction.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummary.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummaryAllyList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummaryAllyList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummaryOutstanding.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummaryOutstanding.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummaryOverdueList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummaryOverdueList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummarySanctionList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummarySanctionList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportLoanSummarySecurityList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportLoanSummarySecurityList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportNewLoan.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportNewLoan.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportNoCheque.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportNoCheque.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportOverdueDetails.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportOverdueDetails.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportOverdueSummary.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportOverdueSummary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportPEMISchedule.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportPEMISchedule.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportPrepayment.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportPrepayment.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportReconcileOutstanding.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportReconcileOutstanding.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reprotLoanSummaryDisburseList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reprotLoanSummaryDisburseList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\reportCalcelAcknowledgement.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reportCalcelAcknowledgement.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\rptNoChequeList.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptNoChequeList.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\rptChqRcvAcknowledge.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptChqRcvAcknowledge.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\rptChqSendtoBank.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptChqSendtoBank.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\rptInstallmentSheet.vb">
+      <DependentUpon>rptInstallmentSheet.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\rptSanction.vb">
+      <DependentUpon>rptSanction.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\CrTest.vb">
+      <DependentUpon>CrTest.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\reportSchedule.vb">
+      <DependentUpon>reportSchedule.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="SQL Script\SqlScript.vb" />
+    <Compile Include="Connection\CIB.vb" />
+    <Compile Include="Class\Encryption.vb" />
+    <Compile Include="Connection\DatabaseClass.vb" />
+    <Compile Include="Connection\frmServerConnection.Designer.vb">
+      <DependentUpon>frmServerConnection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Connection\frmServerConnection.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Connection\MicrosoftSQLServer.vb" />
+    <Compile Include="Dummy Table for Report\tblSchedule.vb" />
+    <Compile Include="Form\frmAddress.designer.vb">
+      <DependentUpon>frmAddress.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmAddress.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmCustomerLoanRelation.Designer.vb">
+      <DependentUpon>frmCustomerLoanRelation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmCustomerLoanRelation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmHome.Designer.vb">
+      <DependentUpon>frmHome.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmHome.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmLogin.Designer.vb">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmPerson.Designer.vb">
+      <DependentUpon>frmPerson.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmPerson.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmCompany.designer.vb">
+      <DependentUpon>frmCompany.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmCompany.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmLoan.designer.vb">
+      <DependentUpon>frmLoan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmLoan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReceivable.Designer.vb">
+      <DependentUpon>frmReceivable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReceivable.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmReportViewer.Designer.vb">
+      <DependentUpon>frmReportViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmReportViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmTest.Designer.vb">
+      <DependentUpon>frmTest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmTest.vb">
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Connection\PrjDataBase.vb" />
+    <Compile Include="Class\ReadOnlyComboProvider.vb" />
+    <Compile Include="Structure\TableOfSchedule.vb" />
+    <Compile Include="Structure\DeletedCheque.vb" />
+    <Compile Include="Structure\ListOfSchedule.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Form\frmCheque.resx">
+      <DependentUpon>frmCheque.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChequeAssignment.resx">
+      <DependentUpon>frmChequeAssignment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChequeSend.resx">
+      <DependentUpon>frmChequeSend.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmDateRange.resx">
+      <DependentUpon>frmDateRange.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmDisburseNote.resx">
+      <DependentUpon>frmDisburseNote.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmEndSchedule.resx">
+      <DependentUpon>frmEndSchedule.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmLoanCalculator.resx">
+      <DependentUpon>frmLoanCalculator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmOverdueManipulation.resx">
+      <DependentUpon>frmOverdueManipulation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmAdditionalInterest.resx">
+      <DependentUpon>frmAdditionalInterest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmInterestSuspense.resx">
+      <DependentUpon>frmInterestSuspense.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmLoanSummary.resx">
+      <DependentUpon>frmLoanSummary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmPaymentAdjustment.resx">
+      <DependentUpon>frmPaymentAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmPemiSchedule.resx">
+      <DependentUpon>frmPemiSchedule.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReverseSuspense.resx">
+      <DependentUpon>frmReverseSuspense.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmSchedule.resx">
+      <DependentUpon>frmSchedule.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmCashPayment.resx">
+      <DependentUpon>frmCashPayment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChequeCancel.resx">
+      <DependentUpon>frmChequeCancel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmAutoVoucher.resx">
+      <DependentUpon>frmAutoVoucher.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Connection\frmServerConnection.resx">
+      <DependentUpon>frmServerConnection.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmAddress.resx">
+      <DependentUpon>frmAddress.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChangePassword.resx">
+      <DependentUpon>frmChangePassword.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChequeDishonor.resx">
+      <DependentUpon>frmChequeDishonor.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmChequeResendReq.resx">
+      <DependentUpon>frmChequeResendReq.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmNoCheque.resx">
+      <DependentUpon>frmNoCheque.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmDisbursement.resx">
+      <DependentUpon>frmDisbursement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmEnhancement.resx">
+      <DependentUpon>frmEnhancement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmCustomerLoanRelation.resx">
+      <DependentUpon>frmCustomerLoanRelation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmHome.resx">
+      <DependentUpon>frmHome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmOverdueClear.resx">
+      <DependentUpon>frmOverdueClear.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmDishonorListFollowup.resx">
+      <DependentUpon>frmDishonorListFollowup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmPaymentReceipt.resx">
+      <DependentUpon>frmPaymentReceipt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmPrepayment.resx">
+      <DependentUpon>frmPrepayment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReportInstallmentSheet.resx">
+      <DependentUpon>frmReportInstallmentSheet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmLogin.resx">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmPerson.resx">
+      <DependentUpon>frmPerson.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmCompany.resx">
+      <DependentUpon>frmCompany.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmLoan.resx">
+      <DependentUpon>frmLoan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReceivable.resx">
+      <DependentUpon>frmReceivable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReport.resx">
+      <DependentUpon>frmReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReportViewer.resx">
+      <DependentUpon>frmReportViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReportChequeSend.resx">
+      <DependentUpon>frmReportChequeSend.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmReschedule.resx">
+      <DependentUpon>frmReschedule.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmRptOverdue.resx">
+      <DependentUpon>frmRptOverdue.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmScheduleLease.resx">
+      <DependentUpon>frmScheduleLease.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmStateChange.resx">
+      <DependentUpon>frmStateChange.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmTest.resx">
+      <DependentUpon>frmTest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmUser.resx">
+      <DependentUpon>frmUser.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmUserPermission.resx">
+      <DependentUpon>frmUserPermission.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportCashReceipt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportCashReceipt.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportChequeDishonorLetter.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportChequeDishonorLetter.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\ReportChequePrint.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ReportChequePrint1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportChequeRequireLetter.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportChequeRequireLetter.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportCloseList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportCloseList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportDishonorChequeList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportDishonorChequeList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportEndSchedue.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportEndSchedue.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportInterestReceivableSummary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportInterestReceivableSummary.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLegalAction.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLegalAction.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummary.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummaryAllyList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummaryAllyList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummaryOutstanding.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummaryOutstanding.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummaryOverdueList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummaryOverdueList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummarySanctionList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummarySanctionList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportLoanSummarySecurityList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportLoanSummarySecurityList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportNewLoan.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportNewLoan.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportNoCheque.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportNoCheque.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportOverdueDetails.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportOverdueDetails.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportOverdueSummary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportOverdueSummary.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportPEMISchedule.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportPEMISchedule.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportPrepayment.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportPrepayment.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportReconcileOutstanding.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportReconcileOutstanding.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reprotLoanSummaryDisburseList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reprotLoanSummaryDisburseList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportCalcelAcknowledgement.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportCalcelAcknowledgement.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\rptNoChequeList.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptNoChequeList.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\rptChqRcvAcknowledge.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptChqRcvAcknowledge.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\rptChqSendtoBank.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptChqSendtoBank.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\rptInstallmentSheet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptInstallmentSheet.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\rptSanction.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptSanction.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\CrTest.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrTest.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\reportSchedule.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reportSchedule.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Class\docClassInfo.txt" />
+    <Content Include="Form\documentFormInfo.txt" />
+    <None Include="Icon\Administration.png" />
+    <None Include="Icon\350.png" />
+    <None Include="Icon\337.png" />
+    <None Include="Icon\Dividend.png" />
+    <None Include="Icon\IPOReconcil.png" />
+    <None Include="Icon\help.png" />
+    <None Include="Icon\354.png" />
+    <Content Include="Icon\Network_Internet.ico" />
+    <Content Include="Icon\Loan.ico" />
+    <Content Include="Icon\LoanFinal.ico" />
+    <None Include="Icon\Options.png" />
+    <None Include="Resources\wait-large.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

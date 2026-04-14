@@ -1,0 +1,16 @@
+*
+!Class/*.*
+!Connection/*.*
+!`Dummy Table for Report`/*.*
+!Form/*.*
+!Icon/*.*
+!My Project/*.*
+!Report/*.*
+!Resources/*.*
+!`SQL Script`/*.*
+!Structure/*.*
+!.gitignore
+!README.md
+!LICENSE.txt
+!*.vbproj
+!*.sln

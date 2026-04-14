@@ -1,0 +1,26 @@
+Form Name						ID
+---------------------			-----------
+frmLogin						F001
+frmHome							F002
+frmPerson						F003
+frmCompany						F004
+frmLoan							F005
+frmSchedule						F006
+
+
+frmAddress						F101
+
+frmReceivable					F502
+frmPEMI							F505
+frmChequeSend					F504
+frmChequeReturn					F506
+frmOverdueClear					F507
+frmChequeResendReq				F509
+
+
+frmCheque						F401
+frmChequeCancel					F402
+frmFindLoan						F201
+frmOverdueList					R701
+frmNoCheque						F508
+frmRocoveryFollowup				F510
